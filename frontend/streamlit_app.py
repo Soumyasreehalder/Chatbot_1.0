@@ -1,5 +1,9 @@
 
 # frontend/streamlit_app.py
+
+from dotenv import load_dotenv, find_dotenv
+load_dotenv(find_dotenv())
+
 import os
 import requests
 import streamlit as st
@@ -30,7 +34,7 @@ if "sop_session_id" not in st.session_state:
 # Header
 # --------------------------------------
 st.title("🧭 Proactive Issue Assistant")
-st.caption("Choose a backend and describe your issue. I’ll search incidents or SOP knowledge, respectively.")
+st.caption("Choose a backend and describe your issue. I’ll search incidents or SOP and try to give you ans accordingly.")
 
 # --------------------------------------
 # Sidebar: Backend selector and endpoints (with explicit keys)
@@ -273,7 +277,7 @@ if user_prompt is not None:
                 payload = {"session_id": st.session_state.get("sop_session_id"), "message": text}
                 sop_chat_url = st.session_state.get("sop_chat_url") or DEFAULT_SOP_CHAT_URL
 
-                resp = requests.post(sop_chat_url, json=payload, timeout=120)
+                resp = requests.post(sop_chat_url, json=payload, timeout=360)
                 if resp.status_code == 200:
                     try:
                         data = resp.json()  # {"answer":..., "session_id":..., "history":[...]}

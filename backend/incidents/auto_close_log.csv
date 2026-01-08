@@ -1,0 +1,2 @@
+Incident ID,Similarity Score,Resolution Note,Historical Short Description,Historical Description,Historical Worknote,New Incident Short Description,New Incident Description,New Incident Worknote,Timestamp
+INC000006,0.761,Updated software,Inventory mismatch,Detailed explanation of issue: Inventory mismatch.,Worknote: Investigated issue related to inventory mismatch.,,inventory mismatched,,2026-01-08T08:04:51.829308

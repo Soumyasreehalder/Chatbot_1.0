@@ -1,0 +1,27 @@
+
+# Web frameworks
+flask==3.0.0
+fastapi==0.115.0
+uvicorn[standard]==0.32.0
+streamlit==1.38.0
+requests==2.32.3
+
+# Data & ML
+pandas==2.2.2
+numpy==1.26.4
+scikit-learn==1.4.0
+nltk==3.8.1
+sentence-transformers==2.6.1
+
+# PDF & RAG stack
+pymupdf==1.24.9
+chromadb==0.5.3
+langchain==0.2.14
+langchain-core==0.2.36
+langchain-community==0.2.13
+langchain-text-splitters==0.2.2
+langchain-chroma==0.1.2
+langchain-ollama==0.1.1
+
+# Misc
+python-dotenv==1.0.1

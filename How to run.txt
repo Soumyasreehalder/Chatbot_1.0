@@ -1,0 +1,32 @@
+#Make sure Ollama is installed and running locally
+
+ollama serve
+ollama pull llama3:8b-instruct-q5_K_M
+
+
+cd backend/incidents
+python incident_service.py
+# Runs at http://localhost:5000
+# Exposes /process-incident and /create-ticket
+
+
+cd backend/sop
+# Optional: export environment if you want to change defaults
+# export RAG_DATA_DIR=./data/pdf_files
+# export CHROMA_PERSIST_DIR=./chroma_db
+# export CHROMA_COLLECTION=kedb_pdf_collection
+
+uvicorn rag_api:app --host 0.0.0.0 --port 8000
+# Runs at http://localhost:8000
+# Exposes /chat, /history/{session_id}, /reset/{session_id}
+
+
+cd frontend
+# Optional: source your .env for endpoint URLs
+# export FLASK_PROCESS_URL=http://localhost:5000/process-incident
+# export FASTAPI_CHAT_URL=http://localhost:8000/chat
+
+streamlit run streamlit_app.py
+
+
+

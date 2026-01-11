@@ -287,6 +287,7 @@ if user_prompt is not None:
                     data = {"error": f"{resp.status_code}: {resp.text}"}
 
                 st.session_state.last_result = data
+                 
                 # Track SOP session id for continuity
                 if isinstance(data, dict) and "session_id" in data:
                     st.session_state.sop_session_id = data["session_id"]
